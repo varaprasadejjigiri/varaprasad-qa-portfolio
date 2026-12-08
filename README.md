@@ -1,2 +1,2 @@
-# varaprasad-qa-portfolio
-QA Engineer portfolio &amp; resume (2+ yrs exp) — Retail &amp; Restaurant POS, mPOS, Web/Android testing, Postman API, SQL, and Java/Selenium automation fundamentals.
+* **Live Portfolio:** https://varaprasadejjigiri.github.io/varaprasad-qa-portfolio/
+* **Resume (PDF):** [Download Resume](Varaprasad_QA_Engineer_Resume_Updated.pdf)
