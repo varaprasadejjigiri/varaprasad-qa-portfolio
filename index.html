@@ -32,7 +32,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -47,8 +46,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(10px);
-      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
 
@@ -100,14 +98,7 @@
       border-radius: 16px;
       padding: 28px;
       box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card.visible {
       opacity: 1;
-      transform: translateY(0);
     }
 
     .badge {
@@ -170,4 +161,266 @@
       color: #ffffff;
     }
 
-    body.dark .btn-primary {
+    body.dark .btn-primary { color: #062826; }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .filter-btn.active { color: #062826; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .item-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .item-box[hidden] { display: none; }
+
+    .item-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .case-toggle {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .case-details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .case-details.open { display: block; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      header.topnav, .actions, .filter-bar, .case-toggle, .toast { display: none !important; }
+      .card { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">VVR Varaprasad • QA</a>
+      <nav class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#highlights">QA Focus</a>
+        <button id="themeToggle" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;" type="button">
+          Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="card">
+      <span class="badge">QA ENGINEER • 2+ YEARS EXPERIENCE</span>
+      <h1>Eijjigiri V V R Varaprasad</h1>
+      <p class="role">QA Engineer | Manual &amp; Automation Testing | Web, Android &amp; mPOS</p>
+      <div class="meta">
+        <span>Hyderabad, India</span>
+        <button class="case-toggle" style="color: var(--muted); margin-top: 0;" type="button" onclick="copyText('+91 78939 49926', 'Phone copied!')">
+          +91 78939 49926
+        </button>
+        <button class="case-toggle" style="color: var(--muted); margin-top: 0;" type="button" onclick="copyText('varaprasadejjigiri@gmail.com', 'Email copied!')">
+          varaprasadejjigiri@gmail.com
+        </button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="Varaprasad_QA_Engineer_Resume_Updated.pdf" download>Download Resume</a>
+        <button class="btn btn-outline" type="button" onclick="window.print()">Save / Print as PDF</button>
+      </div>
+    </section>
+
+    <section class="card" id="summary">
+      <h2>Professional Summary</h2>
+      <p class="item-desc" style="font-size: 0.96rem;">
+        QA Engineer with 2+ years of experience testing web, Android, mobile, and mPOS applications, primarily in retail
+        POS and restaurant-management domains. Experienced in requirement analysis, test case design, execution, defect
+        reporting, regression, integration, end-to-end, UAT, smoke, and sanity testing, with strong focus on billing,
+        transactions, refunds, voids, RBAC, reports, offline/online workflows, API validation, SQL database checks, Java,
+        Selenium, Playwright, Appium, Postman, and AI-assisted testing workflows.
+      </p>
+    </section>
+
+    <section class="card" id="skills">
+      <h2>Interactive Skills &amp; Testing Stack</h2>
+      <div class="filter-bar" id="skillFilters">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="pos" type="button">POS &amp; Mobile</button>
+        <button class="filter-btn" data-filter="api-sql" type="button">API &amp; SQL</button>
+        <button class="filter-btn" data-filter="automation" type="button">Automation</button>
+      </div>
+      <div class="grid-2" id="skillsGrid">
+        <div class="item-box" data-cat="pos">
+          <div class="item-title">Retail &amp; Restaurant POS / mPOS</div>
+          <p class="item-desc">Billing, voids, refunds, split/non-cash payments, RBAC, shift/X-reports, and offline-to-online sync.</p>
+        </div>
+        <div class="item-box" data-cat="pos">
+          <div class="item-title">Web &amp; Android Testing</div>
+          <p class="item-desc">Smoke, sanity, functional, regression, integration, E2E, and UAT across web and Android builds.</p>
+        </div>
+        <div class="item-box" data-cat="api-sql">
+          <div class="item-title">API &amp; Database Validation</div>
+          <p class="item-desc">Request/response and status-code checks in Postman alongside SQL queries for data integrity.</p>
+        </div>
+        <div class="item-box" data-cat="automation">
+          <div class="item-title">Test Automation &amp; AI Workflows</div>
+          <p class="item-desc">Java, Selenium, Playwright, Appium fundamentals, structured defect triage, and AI-assisted test authoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>Key QA Scenarios (Click to Expand)</h2>
+      <div class="grid-2">
+        <div class="item-box">
+          <div class="item-title">POS Settlement, Printing &amp; Offline Sync</div>
+          <p class="item-desc">Validating order settlement flows, hardware triggers, and offline transaction queues.</p>
+          <button class="case-toggle" type="button" onclick="toggleDetails(this)">View test focus</button>
+          <div class="case-details">
+            Covers order-type settlement rules, payment method behavior, hardware/peripheral readiness checks, shift reports, and reconciliation once connectivity returns.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">API + SQL End-to-End Verification</div>
+          <p class="item-desc">Cross-checking UI actions against API payloads and relational database records.</p>
+          <button class="case-toggle" type="button" onclick="toggleDetails(this)">View test focus</button>
+          <div class="case-details">
+            Verifies status codes, schema/field values, role permissions (RBAC), and ledger/order state consistency in SQL after creates, updates, refunds, or voids.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const skillItems = document.querySelectorAll('#skillsGrid .item-box');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        skillItems.forEach((item) => {
+          item.hidden = filter !== 'all' && item.dataset.cat !== filter;
+        });
+      });
+    });
+
+    function toggleDetails(button) {
+      const panel = button.nextElementSibling;
+      const isOpen = panel.classList.toggle('open');
+      button.textContent = isOpen ? 'Hide test focus' : 'View test focus';
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+    });
+
+    let toastTimer;
+    function copyText(value, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).catch(() => {});
+      }
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
