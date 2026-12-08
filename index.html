@@ -6,308 +6,168 @@
   <title>Eijjigiri V V R Varaprasad — QA Engineer Portfolio</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f9;
       --surface: #ffffff;
+      --surface-alt: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0f766e;
-      --accent-light: #f0fdfa;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
       --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --border: #1e293b;
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    .container {
-      max-width: 920px;
+
+    header.topnav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header {
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
     }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .badge {
       display: inline-block;
-      background: var(--accent-light);
+      background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.03em;
+      margin-bottom: 14px;
     }
+
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
       line-height: 1.2;
       margin-bottom: 8px;
     }
-    .subtitle {
-      font-size: 1.05rem;
+
+    .role {
       color: var(--accent);
       font-weight: 600;
+      font-size: 1.05rem;
       margin-bottom: 14px;
     }
-    .contact-row {
+
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.92rem;
+      gap: 10px 18px;
       color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 20px;
     }
-    .contact-row a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .contact-row a:hover { color: var(--accent); text-decoration: underline; }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 8px;
+      align-items: center;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+      border-radius: 10px;
       font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
       text-decoration: none;
       border: 1px solid var(--accent);
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
     }
+
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
     }
-    .btn-primary:hover { background: #115e59; }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--accent);
-    }
-    .btn-secondary:hover { background: var(--accent-light); }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      background: #fcfdfd;
-    }
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .meta {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    ul {
-      padding-left: 18px;
-    }
-    li {
-      margin-bottom: 7px;
-      font-size: 0.95rem;
-      color: #1e293b;
-    }
-    .skill-group { margin-bottom: 14px; }
-    .skill-label { font-weight: 700; font-size: 0.92rem; color: var(--text); }
-    .skill-items { font-size: 0.92rem; color: var(--muted); }
-    @media print {
-      .actions { display: none; }
-      body { background: #fff; }
-      section, header { box-shadow: none; break-inside: avoid; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="badge">QA ENGINEER &bull; 2+ YEARS EXPERIENCE</div>
-      <h1>Eijjigiri V V R Varaprasad</h1>
-      <div class="subtitle">QA Engineer | Manual &amp; Automation Testing | Web, Android &amp; mPOS</div>
-      <div class="contact-row">
-        <span>Hyderabad, India</span>
-        <a href="tel:+917893949926">+91 78939 49926</a>
-        <a href="mailto:varaprasadejjigiri@gmail.com">varaprasadejjigiri@gmail.com</a>
-      </div>
-      <div class="actions">
-        <a id="downloadResumeBtn" class="btn btn-primary" href="#" download="Eijjigiri_V_V_R_Varaprasad_Resume.txt">
-          Download Resume
-        </a>
-        <button class="btn btn-secondary" onclick="window.print()">
-          Save / Print as PDF
-        </button>
-      </div>
-    </header>
 
-    <section>
-      <h2>Professional Summary</h2>
-      <p>
-        QA Engineer with 2+ years of experience testing web, Android, mobile, and mPOS applications, primarily in
-        retail POS and restaurant-management domains. Experienced in requirement analysis, test case design, execution,
-        defect reporting, regression, integration, end-to-end, UAT, smoke, and sanity testing, with strong focus on
-        billing, transactions, refunds, voids, RBAC, reports, offline/online workflows, API validation, SQL database
-        checks, Java, Selenium, Playwright, Appium, Postman, and AI-assisted testing workflows.
-      </p>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="card" style="border: none; padding: 0; background: transparent;">
-        <h3>Associate Analyst - QA &mdash; Nukkadshops</h3>
-        <div class="meta">Hyderabad, India | June 2024 &ndash; Present</div>
-        <ul>
-          <li>Analyze requirements, user stories, and change requests; identify risks, dependencies, and test scope.</li>
-          <li>Design, review, and execute detailed test cases for functional, regression, integration, end-to-end, smoke, and sanity testing across web, Android, and mPOS workflows.</li>
-          <li>Validate critical POS flows including billing, discounts, taxes, service charges, payments, transactions, refunds, voids, reports, offline/online behavior, and shift and day-end operations.</li>
-          <li>Perform API testing using Postman and validate request payloads, response data, status codes, and error handling; use SQL for backend and data consistency checks.</li>
-          <li>Test role-based access control (RBAC), permission policies, cashier/admin validation, and access restrictions across POS and Central Dashboard.</li>
-          <li>Report, prioritize, track, and retest defects in JIRA; coordinate with developers and stakeholders to clarify requirements, reproduce issues, and verify fixes.</li>
-          <li>Support UAT, release validation, backward compatibility testing, and production issue investigation; share test status, risks, and observations with the team.</li>
-          <li>Use Java/Selenium automation fundamentals and automation tools/frameworks; continue expanding automation coverage and maintainability skills.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Key Projects</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Retail POS / mPOS &mdash; Nukkadshops</h3>
-          <div class="meta">Android &amp; Web</div>
-          <p style="font-size: 0.93rem; color: #334155;">
-            Retail POS solution covering billing, inventory, customer engagement, tax calculation, e-billing, reports,
-            barcode scanning, and hardware integrations. Tested store operations, transaction workflows, calculations,
-            permissions, reports, and mobile/device compatibility.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Dino Restaurant POS &mdash; Nukkadshops</h3>
-          <div class="meta">Android &amp; Web</div>
-          <p style="font-size: 0.93rem; color: #334155;">
-            Restaurant management platform covering billing, dine-in/table management, takeaway/delivery, bookings,
-            transactions, menu, recipe/vendor management, and reports. Tested order-to-billing workflows, KOT,
-            discounts, payments, refunds/voids, offline operations, shift/day-end, and report accuracy.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skill-group">
-        <div class="skill-label">Manual &amp; QA Testing</div>
-        <div class="skill-items">Functional, Regression, Integration, System, Exploratory, Re-testing, End-to-End (ETE), UAT, Smoke, Sanity, Compatibility, Cross-browser, Mobile &amp; mPOS testing, Test Planning, Test Case Design, Test Execution, Defect Life Cycle, Root Cause Analysis</div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">Automation &amp; Programming</div>
-        <div class="skill-items">Java (Core/OOP fundamentals), Selenium WebDriver, TestNG, Maven, Page Object Model (POM), Data-driven testing concepts, Appium, Playwright (exposure), .NET (familiarity)</div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">API &amp; Data Validation</div>
-        <div class="skill-items">REST API Testing, Postman, HTTP methods, Status codes, Headers, JSON payload/response validation, SQL queries, Joins, Subqueries, Backend/data validation</div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">POS Domain Testing</div>
-        <div class="skill-items">Retail &amp; Restaurant POS, Billing, Discounts/Offers, Tax &amp; Service Charge, Refunds (Partial/Full), Void Transaction, Void Line Sales, Transactions, Reports, RBAC/Permission Policies, Offline/Online settlement, Shift/Day End, KOT, Payment integrations, Barcode &amp; peripheral integration</div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">Tools &amp; Collaboration</div>
-        <div class="skill-items">JIRA, Git, Jenkins (exposure), Eclipse, Android Debug Bridge (ADB), Appium Inspector, HTML/Extent Reports, Agile/Scrum, STLC, SDLC, Traceability Matrix</div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">AI-Assisted QA</div>
-        <div class="skill-items">Claude AI and AI-assisted test scenario brainstorming, test case drafting, test data ideas, and test documentation (reviewed and validated by QA)</div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <ul>
-        <li><strong>B.Tech &ndash; Mechanical Engineering</strong> | SVS Group of Institutions, Hanamkonda | CGPA: 6.56 | 2020&ndash;2023</li>
-        <li><strong>Diploma (SBTET)</strong> | Jyothishmathi Institute of Technological Sciences, Karimnagar | 75% | 2016&ndash;2019</li>
-        <li><strong>SSC</strong> | Sri Vidhodaya High School, Jammikunta | GPA: 8.3 | 2015&ndash;2016</li>
-      </ul>
-    </section>
-  </div>
-
-  <script>
-    const resumeText = `EIJJIGIRI V V R VARAPRASAD
-QA ENGINEER | MANUAL & AUTOMATION TESTING | WEB, ANDROID & mPOS
-Hyderabad, India | +91 78939 49926 | varaprasadejjigiri@gmail.com
-
-PROFESSIONAL SUMMARY
-QA Engineer with 2+ years of experience testing web, Android, mobile and mPOS applications, primarily in retail POS and restaurant-management domains. Experienced in requirement analysis, test case design, execution, defect reporting, regression, integration, end-to-end, UAT, smoke and sanity testing. Strong focus on billing, transactions, refunds, voids, RBAC, reports, offline/online workflows, API validation and database checks. Familiar with Java, Selenium, Playwright, Appium, Postman, SQL and AI-assisted testing workflows.
-
-TECHNICAL SKILLS
-Manual & QA Testing: Functional, Regression, Integration, System, Exploratory, Re-testing, End-to-End (ETE), UAT, Smoke, Sanity, Compatibility, Cross-browser, Mobile & mPOS testing, Test Planning, Test Case Design, Test Execution, Defect Life Cycle, Root Cause Analysis
-Automation & Programming: Java (Core/OOP fundamentals), Selenium WebDriver, TestNG, Maven, Page Object Model (POM), Data-driven testing concepts, Appium, Playwright (exposure), .NET (familiarity)
-API & Data Validation: REST API Testing, Postman, HTTP methods, Status codes, Headers, JSON payload/response validation, SQL queries, Joins, Subqueries, Backend/data validation
-POS Domain Testing: Retail & Restaurant POS, Billing, Discounts/Offers, Tax & Service Charge, Refunds (Partial/Full), Void Transaction, Void Line Sales, Transactions, Reports, RBAC/Permission Policies, Offline/Online settlement, Shift/Day End, KOT, Payment integrations, Barcode & peripheral integration
-Tools & Collaboration: JIRA, Git, Jenkins (exposure), Eclipse, Android Debug Bridge (ADB), Appium Inspector, HTML/Extent Reports, Agile/Scrum, STLC, SDLC, Traceability Matrix
-AI-assisted QA: Claude AI and AI-assisted test scenario brainstorming, test case drafting, test data ideas and test documentation (reviewed and validated by QA)
-
-PROFESSIONAL EXPERIENCE
-NUKKADSHOPS | Hyderabad, India
-Associate Analyst - QA | June 2024 - Present
-- Analyze requirements, user stories and change requests; identify risks, dependencies and test scope.
-- Design, review and execute detailed test cases for functional, regression, integration, end-to-end, smoke and sanity testing across web, Android and mPOS workflows.
-- Validate critical POS flows including billing, discounts, taxes, service charges, payments, transactions, refunds, voids, reports, offline/online behaviour, shift and day-end operations.
-- Perform API testing using Postman and validate request payloads, response data, status codes and error handling; use SQL for backend and data consistency checks.
-- Test role-based access control (RBAC), permission policies, cashier/admin validation, and access restrictions across POS and Central Dashboard.
-- Report, prioritize, track and retest defects in JIRA; coordinate with developers and stakeholders to clarify requirements, reproduce issues and verify fixes.
-- Support UAT, release validation, backward compatibility testing and production issue investigation; share test status, risks and observations with the team.
-- Use Java/Selenium automation fundamentals and automation tools/frameworks; continue expanding automation coverage and maintainability skills.
-
-KEY PROJECTS
-Retail POS / MPOS - Nukkadshops | Android & Web
-Retail POS solution covering billing, inventory, customer engagement, tax calculation, e-billing, reports, barcode scanning and hardware integrations. Tested store operations, transaction workflows, calculations, permissions, reports and mobile/device compatibility.
-
-Dino Restaurant POS - Nukkadshops | Android & Web
-Restaurant management platform covering billing, dine-in/table management, takeaway/delivery, bookings, transactions, menu, recipe/vendor management and reports. Tested order-to-billing workflows, KOT, discounts, payments, refunds/voids, offline operations, shift/day-end and report accuracy.
-
-EDUCATION
-- B.Tech - Mechanical Engineering | SVS Group of Institutions, Hanamkonda | CGPA: 6.56 | 2020-2023
-- Diploma (SBTET) | Jyothishmathi Institute of Technological Sciences, Karimnagar | 75% | 2016-2019
-- SSC | Sri Vidhodaya High School, Jammikunta | GPA: 8.3 | 2015-2016
-`;
-    const blob = new Blob([resumeText], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    document.getElementById("downloadResumeBtn").href = url;
-  </script>
-</body>
-</html>
+    body.dark .btn-primary {
